@@ -175,6 +175,7 @@ func (impl SKCSuggestionEngineDAOImplementation) IsBlackListed(ctx context.Conte
 	query := bson.M{"type": blackListType, "phrase": blackListPhrase}
 
 	if count, err := blackListCollection.CountDocuments(ctx, query); err != nil {
+		logger.Error("Error querying black list", slog.String("type", blackListType), slog.String("phrase", blackListPhrase), slog.Any("err", err))
 		message := fmt.Sprintf("Black list query failed using type %s and phrase %s.", blackListType, blackListPhrase)
 		return false, &cModel.APIError{Message: message, StatusCode: http.StatusInternalServerError}
 	} else if count > 0 {
