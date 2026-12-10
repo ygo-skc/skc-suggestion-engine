@@ -61,7 +61,7 @@ func parseBatchRequestBody(ctx context.Context, res http.ResponseWriter, req *ht
 	logger := cUtil.RetrieveLogger(ctx)
 	var reqBody cModel.BatchCardIDs
 	if err := json.NewDecoder(req.Body).Decode(&reqBody); err != nil {
-		logger.Error("Error occurred while reading batch request body", slog.Any("err", err))
+		logger.Warn("Error occurred while reading batch request body", slog.Any("err", err))
 		cModel.HandleServerResponse(cModel.APIError{Message: "Body could not be deserialized", StatusCode: http.StatusBadRequest}, res)
 		return nil
 	}

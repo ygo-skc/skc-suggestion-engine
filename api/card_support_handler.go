@@ -44,7 +44,7 @@ func getCardSupportHandler(res http.ResponseWriter, req *http.Request) {
 	support.ReferencedBy, support.MaterialFor = determineSupportCards(support.Card, cardRefsProto)
 	numNamedReferences, numMaterialReferences := len(support.ReferencedBy), len(support.MaterialFor)
 	if numNamedReferences == 0 && numMaterialReferences == 0 {
-		logger.Warn("Card has no support")
+		logger.Info("Card has no support")
 	} else {
 		logger.Info("Card support generated", slog.Int("referenced_by_count", numNamedReferences), slog.Int("material_for_count", numMaterialReferences))
 	}

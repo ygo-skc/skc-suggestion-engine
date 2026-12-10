@@ -65,7 +65,7 @@ func getSemanticCardResultsHandler(res http.ResponseWriter, req *http.Request) {
 	logger.Info("Performing semantic keyword search")
 
 	if query == "" {
-		logger.Error("Rejecting semantic search with empty query")
+		logger.Warn("Rejecting semantic search with empty query")
 		badRequest := &cModel.APIError{Message: "Query parameter 'q' is required.", StatusCode: http.StatusBadRequest}
 		badRequest.HandleServerResponse(res)
 		return

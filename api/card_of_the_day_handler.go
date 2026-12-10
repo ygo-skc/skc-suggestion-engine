@@ -31,7 +31,7 @@ func getCardOfTheDay(res http.ResponseWriter, req *http.Request) {
 	} else if err != nil {
 		err.HandleServerResponse(res)
 	} else {
-		logger.Warn("Existing card of the day exists", slog.String("cotd", *cardID))
+		logger.Debug("Existing card of the day exists", slog.String("cotd", *cardID))
 		cardOfTheDay.CardID = *cardID
 	}
 
@@ -63,7 +63,7 @@ func fetchNewCardOfTheDayAndPersist(ctx context.Context, cotd *model.CardOfTheDa
 		return e
 	}
 
-	logger.Warn("Ignoring cards that were previously COTD", slog.Int("total_ignored", len(previousCOTDData)))
+	logger.Debug("Ignoring cards that were previously COTD", slog.Int("total_ignored", len(previousCOTDData)))
 
 	if randomCard, err := downstream.YGO.CardService.GetRandomCardProto(ctx, previousCOTDData); err != nil {
 		return e

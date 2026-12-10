@@ -293,7 +293,7 @@ func (impl SKCSuggestionEngineDAOImplementation) GetArchetypeMembers(ctx context
 	var members archetypeMembers
 	if err := archetypeCollection.FindOne(ctx, query).Decode(&members); err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
-			logger.Error("Could not find archetype in DB", slog.Any("err", err))
+			logger.Warn("Could not find archetype in DB", slog.Any("err", err))
 			return nil, nil, nil, &cModel.APIError{StatusCode: http.StatusNotFound, Message: "Archetype does not exist"}
 		}
 		logger.Error("Error retrieving archetype data", slog.Any("err", err))

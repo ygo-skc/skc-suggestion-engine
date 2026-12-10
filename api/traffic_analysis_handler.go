@@ -29,7 +29,7 @@ func submitNewTrafficDataHandler(res http.ResponseWriter, req *http.Request) {
 	// deserialize body
 	var trafficData model.TrafficData
 	if err := json.NewDecoder(req.Body).Decode(&trafficData); err != nil {
-		logger.Error("Error occurred while reading the request body")
+		logger.Warn("Error occurred while reading the request body")
 		cModel.HandleServerResponse(cModel.APIError{Message: "Body could not be deserialized.", StatusCode: http.StatusBadRequest}, res)
 		return
 	}
