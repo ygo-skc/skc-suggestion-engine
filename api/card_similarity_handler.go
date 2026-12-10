@@ -56,7 +56,7 @@ func getSimilarCardsHandler(res http.ResponseWriter, req *http.Request) {
 
 	res.WriteHeader(http.StatusOK)
 	if err := json.NewEncoder(res).Encode(similarCards); err != nil {
-		logger.Error("Could not encode card similarity response", slog.Any("err", err), slog.String("card_id", cardID))
+		logger.Error("Could not encode card similarity response", slog.Any("err", err))
 	}
 }
 

@@ -51,7 +51,7 @@ func getCardSuggestionsHandler(res http.ResponseWriter, req *http.Request) {
 		slog.Int("named_references", len(suggestions.NamedReferences)))
 
 	if err := json.NewEncoder(res).Encode(suggestions); err != nil {
-		logger.Error("Could not encode card suggestions response", slog.Any("err", err), slog.String("card_id", cardID))
+		logger.Error("Could not encode card suggestions response", slog.Any("err", err))
 	}
 }
 

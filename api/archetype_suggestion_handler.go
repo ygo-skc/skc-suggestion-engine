@@ -76,7 +76,7 @@ func getArchetypeSupportHandler(res http.ResponseWriter, req *http.Request) {
 
 				res.WriteHeader(notAnArchetypeErr.StatusCode)
 				if err := json.NewEncoder(res).Encode(notAnArchetypeErr); err != nil {
-					logger.Error("Could not encode archetype error response", slog.Any("err", err), slog.String("archetype_name", archetypeName))
+					logger.Error("Could not encode archetype error response", slog.Any("err", err))
 				}
 				return
 			} else {
@@ -103,7 +103,6 @@ func getArchetypeSupportHandler(res http.ResponseWriter, req *http.Request) {
 	archetypalSuggestions.Total = len(archetypalSuggestions.UsingName) + len(archetypalSuggestions.UsingText)
 
 	logger.Info("Returning archetypal suggestions",
-		slog.String("archetype_name", archetypeName),
 		slog.Int("cards_found_using_name", len(archetypalSuggestions.UsingName)),
 		slog.Int("cards_found_using_text", len(archetypalSuggestions.UsingText)),
 		slog.Int("excluded_cards", len(archetypalSuggestions.Exclusions)))
@@ -112,7 +111,6 @@ func getArchetypeSupportHandler(res http.ResponseWriter, req *http.Request) {
 	if err := json.NewEncoder(res).Encode(archetypalSuggestions); err != nil {
 		logger.Error("Could not encode archetypal suggestions response",
 			slog.Any("err", err),
-			slog.String("archetype_name", archetypeName),
 			slog.Int("total_cards", archetypalSuggestions.Total))
 	}
 }
@@ -205,14 +203,13 @@ func getArchetypeSupportV2Handler(res http.ResponseWriter, req *http.Request) {
 	slices.SortFunc(archetypeMembers.ExcludedMembers, archetypeSort)
 
 	logger.Info("Returning archetypal suggestions",
-		slog.String("archetype_name", archetypeName),
 		slog.Int("inherit_members", len(archetypeMembers.InheritMembers)),
 		slog.Int("qualified_members", len(archetypeMembers.QualifiedMembers)),
 		slog.Int("excluded_members", len(archetypeMembers.ExcludedMembers)))
 
 	res.WriteHeader(http.StatusOK)
 	if err := json.NewEncoder(res).Encode(archetypeMembers); err != nil {
-		logger.Error("Could not encode archetypal suggestions v2 response", slog.Any("err", err), slog.String("archetype_name", archetypeName))
+		logger.Error("Could not encode archetypal suggestions v2 response", slog.Any("err", err))
 	}
 }
 

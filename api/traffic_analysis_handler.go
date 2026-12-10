@@ -132,7 +132,7 @@ func trending(res http.ResponseWriter, req *http.Request) {
 		addResourceInfoToTrendingMetric(tm)
 		res.WriteHeader(http.StatusOK)
 		if err := json.NewEncoder(res).Encode(trending); err != nil {
-			logger.Error("Could not encode trending response", slog.Any("err", err), slog.String("resource_name", string(resourceName)), slog.Int("total_metrics", len(tm)))
+			logger.Error("Could not encode trending response", slog.Any("err", err), slog.Int("total_metrics", len(tm)))
 		}
 	}
 }
