@@ -355,7 +355,7 @@ func (impl SKCSuggestionEngineDAOImplementation) GetRelevantArchetypes(ctx conte
 func (impl SKCSuggestionEngineDAOImplementation) SearchSimilarCards(ctx context.Context,
 	subject cModel.YGOCard, queryVector []float32) ([]model.VectorSearchResult, *cModel.APIError) {
 	logger := cUtil.RetrieveLogger(ctx)
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 4*time.Second)
 	defer cancel()
 
 	logger.Info("Finding similar cards using card text")
@@ -448,7 +448,7 @@ func (impl SKCSuggestionEngineDAOImplementation) SearchSimilarCards(ctx context.
 func (impl SKCSuggestionEngineDAOImplementation) SemanticKeywordSearch(ctx context.Context,
 	query string, queryVector []float32) ([]model.VectorSearchResult, *cModel.APIError) {
 	logger := cUtil.RetrieveLogger(ctx)
-	ctx, cancel := context.WithTimeout(ctx, 4*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
 	defer cancel()
 
 	logger.Info("Performing semantic keyword search")
