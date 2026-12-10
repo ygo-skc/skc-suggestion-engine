@@ -77,6 +77,7 @@ func parseBatchRequestBody(ctx context.Context, res http.ResponseWriter, req *ht
 		return nil
 	}
 
+	logger.Info("Batch request parsed", slog.Int("card_id_count", len(reqBody.CardIDs)))
 	return &reqBody
 }
 
