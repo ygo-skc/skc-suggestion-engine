@@ -164,7 +164,6 @@ func getArchetypeSupportV2Handler(res http.ResponseWriter, req *http.Request) {
 
 	inherit, qualified, excluded, err := skcSuggestionEngineDBInterface.GetArchetypeMembers(ctx, archetypeName)
 	if err != nil {
-		logger.Error("Failed to retrieve archetype data", slog.Any("err", err))
 		err.HandleServerResponse(res)
 		return
 	}

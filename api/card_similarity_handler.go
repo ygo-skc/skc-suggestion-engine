@@ -37,7 +37,6 @@ func getSimilarCardsHandler(res http.ResponseWriter, req *http.Request) {
 
 	embeddedQuery, err := embedQuery(ctx, subject.GetEffect())
 	if err != nil {
-		logger.Error("Could not embed card text", slog.Any("err", err))
 		err.HandleServerResponse(res)
 		return
 	}
@@ -47,7 +46,6 @@ func getSimilarCardsHandler(res http.ResponseWriter, req *http.Request) {
 		return skcSuggestionEngineDBInterface.SearchSimilarCards(ctx, subject, embeddedQuery)
 	}
 	if matches, err := rerankAndHydrateCards(ctx, subject.GetEffect(), similarCardsRerankTopK, fetchResults); err != nil {
-		logger.Error("Could not retrieve similar cards", slog.Any("err", err))
 		err.HandleServerResponse(res)
 		return
 	} else {
@@ -75,7 +73,6 @@ func getSemanticCardResultsHandler(res http.ResponseWriter, req *http.Request) {
 
 	embeddedQuery, err := embedQuery(ctx, query)
 	if err != nil {
-		logger.Error("Could not embed search query", slog.Any("err", err))
 		err.HandleServerResponse(res)
 		return
 	}
@@ -85,7 +82,6 @@ func getSemanticCardResultsHandler(res http.ResponseWriter, req *http.Request) {
 		return skcSuggestionEngineDBInterface.SemanticKeywordSearch(ctx, query, embeddedQuery)
 	}
 	if matches, err := rerankAndHydrateCards(ctx, query, semanticSearchRerankTopK, fetchResults); err != nil {
-		logger.Error("Could not retrieve semantic search results", slog.Any("err", err))
 		err.HandleServerResponse(res)
 		return
 	} else {
@@ -118,7 +114,6 @@ func rerankAndHydrateCards(ctx context.Context, query string, topK uint8,
 
 	vectorSearchResults, err = rerank(ctx, vectorSearchResults, query, topK)
 	if err != nil {
-		logger.Error("Error during re-ranking", slog.Any("err", err))
 		return nil, err
 	}
 
