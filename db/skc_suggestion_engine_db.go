@@ -245,6 +245,7 @@ func (impl SKCSuggestionEngineDAOImplementation) GetHistoricalCardOfTheDayData(c
 		var cotd model.CardOfTheDay
 		if err := cursor.Decode(&cotd); err != nil {
 			logger.Error("Error transforming DB data to COTD struct", slog.Int("version", version), slog.Any("err", err))
+			continue
 		}
 		historicalCOTD = append(historicalCOTD, cotd.CardID)
 	}
@@ -429,6 +430,7 @@ func (impl SKCSuggestionEngineDAOImplementation) SearchSimilarCards(ctx context.
 		var r model.VectorSearchResult
 		if err := cursor.Decode(&r); err != nil {
 			logger.Error("Error transforming DB data to Vector Search struct", slog.Any("err", err))
+			continue
 		}
 		results = append(results, r)
 	}
@@ -485,6 +487,7 @@ func (impl SKCSuggestionEngineDAOImplementation) SemanticKeywordSearch(ctx conte
 		var r model.VectorSearchResult
 		if err := cursor.Decode(&r); err != nil {
 			logger.Error("Error transforming DB data to Vector Search struct", slog.Any("err", err))
+			continue
 		}
 		results = append(results, r)
 	}
