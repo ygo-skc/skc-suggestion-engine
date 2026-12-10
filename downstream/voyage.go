@@ -138,7 +138,7 @@ func RerankVectorResults(ctx context.Context, input []string, query string, topK
 	}
 
 	if expectedSize := min(int(topK), len(input)); len(result.Data) != expectedSize {
-		logger.Error("Voyage API returned incorrect number of re-ranked elements", slog.Int("expected_size", int(topK)), slog.Int("actual", len(result.Data)))
+		logger.Error("Voyage API returned incorrect number of re-ranked elements", slog.Int("expected_size", expectedSize), slog.Int("actual", len(result.Data)))
 		return nil, newVoyageRerankErr()
 	}
 
