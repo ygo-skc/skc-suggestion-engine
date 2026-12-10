@@ -238,6 +238,8 @@ func serveTLS(router *chi.Mux, corsOpts *cors.Cors) {
 		Addr:      fmt.Sprintf(":%d", apiPort),
 		Handler:   corsOpts.Handler(router),
 		TLSConfig: tlsCfg,
+		// structured logs for net/http internal errors (panics, TLS handshake failures)
+		ErrorLog: slog.NewLogLogger(slog.Default().Handler(), slog.LevelError),
 
 		ReadTimeout:       6 * time.Second,
 		ReadHeaderTimeout: 2 * time.Second,
