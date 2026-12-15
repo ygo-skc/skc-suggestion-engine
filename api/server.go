@@ -28,6 +28,8 @@ const (
 	v1AnalysisContext = "/api/v1/analysis"
 	apiName           = "skc-suggestion-engine"
 	apiPort           = 9000
+
+	apiKeyVerificationOp = "API Key Verification"
 )
 
 var (
@@ -90,23 +92,23 @@ func decodedPathRoutingMiddleware(next http.Handler) http.Handler {
 }
 
 func verifyApiKey(headers http.Header) *cModel.APIError {
-	clientKey := headers.Get("API-Key")
-
-	if clientKey != serverAPIKey {
-		slog.Error("Client is using incorrect API Key. Cannot process request")
+	if headers.Get("API-Key") != serverAPIKey {
 		return &cModel.APIError{Message: "Request has incorrect or missing API Key."}
 	}
-
 	return nil
 }
 
 func verifyAPIKeyMiddleware(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(res http.ResponseWriter, req *http.Request) {
 		if err := verifyApiKey(req.Header); err != nil {
+			// logger only built on rejection - valid requests open their own flow in the handler
+			logger, _ := cUtil.InitRequest(req.Context(), apiName, apiKeyVerificationOp)
+			logger.Error("Client is using incorrect API Key. Cannot process request")
+
 			res.Header().Set("Content-Type", "application/json")
 			res.WriteHeader(http.StatusUnauthorized)
 			if encodingErr := json.NewEncoder(res).Encode(err); encodingErr != nil {
-				slog.Error("Could not encode API key error response", slog.Any("err", encodingErr), slog.String("path", req.URL.Path))
+				logger.Error("Could not encode API key error response", slog.Any("err", encodingErr), slog.String("path", req.URL.Path))
 			}
 		} else {
 			next.ServeHTTP(res, req)

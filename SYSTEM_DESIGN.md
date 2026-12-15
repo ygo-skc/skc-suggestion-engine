@@ -66,7 +66,8 @@ Every request is shaped by the following, configured in `api/server.go` unless n
 
 ### 2.3 Authentication
 Only the admin route group requires auth. `verifyAPIKeyMiddleware` compares the `API-Key` request
-header against `EnvMap["API_KEY"]`; mismatch/absence → **401** with an `APIError` body. Currently the
+header against `EnvMap["API_KEY"]`; mismatch/absence → **401** with an `APIError` body, logged under
+the `API Key Verification` flow via a request-scoped logger (`cUtil.InitRequest`). Currently the
 sole admin route is `POST /api/v1/suggestions/traffic-analysis`.
 
 ### 2.4 CORS
