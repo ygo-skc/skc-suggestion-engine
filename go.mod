@@ -10,7 +10,7 @@ require (
 	github.com/ip2location/ip2location-go/v9 v9.8.0
 	github.com/rs/cors v1.11.1
 	github.com/stretchr/testify v1.12.1
-	github.com/ygo-skc/skc-go/common/v3 v3.3.3
+	github.com/ygo-skc/skc-go/common/v3 v3.4.0
 	go.mongodb.org/mongo-driver/v2 v2.11.0
 	golang.org/x/net v0.65.0
 	google.golang.org/grpc v1.86.0
@@ -18,7 +18,6 @@ require (
 
 require (
 	github.com/gabriel-vasile/mimetype v1.4.16 // indirect
-	github.com/google/uuid v1.6.0 // indirect
 	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/klauspost/compress v1.20.3 // indirect
 	github.com/leodido/go-urn v1.5.0 // indirect
