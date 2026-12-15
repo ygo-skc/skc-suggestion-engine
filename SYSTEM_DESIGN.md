@@ -57,9 +57,14 @@ Every request is shaped by the following, configured in `api/server.go` unless n
 - **HTTP/2 tuning:** MaxConcurrentStreams 100, MaxHandlers 25, per-stream/per-conn upload buffers capped.
 
 ### 2.2 Middleware chain (applied to all routes)
-1. `decodedPathRoutingMiddleware` — overwrites chi's routing path with `req.URL.Path` so URL-encoded
+1. `cUtil.HTTPLogAttributesMiddleware` (skc-go `common/v3`) — resolves request log attributes once
+   per request and stores them on the context, so every logger opened downstream via
+   `cUtil.InitRequest` carries `network.client.ip` (`X-Forwarded-For`, else the connection IP),
+   `network.peer.address` (connection IP), `http.useragent`, `http.client_id` (`CLIENT_ID` header),
+   and `http.url` (path + query). Runs first so API-key rejections carry them too.
+2. `decodedPathRoutingMiddleware` — overwrites chi's routing path with `req.URL.Path` so URL-encoded
    path variables (e.g. an archetype name with encoded characters) route on their decoded form.
-2. `commonResponseMiddleware` — sets `Content-Type: application/json` and `Cache-Control: max-age=300`
+3. `commonResponseMiddleware` — sets `Content-Type: application/json` and `Cache-Control: max-age=300`
    on every response, and transparently **gzip-compresses** responses when the client sends
    `Accept-Encoding: gzip`. Gzip writers are pooled (`sync.Pool`, compression level 2) to avoid
    per-request allocation; `Content-Length` is dropped when compressing.

@@ -108,7 +108,7 @@ func verifyAPIKeyMiddleware(next http.Handler) http.Handler {
 			res.Header().Set("Content-Type", "application/json")
 			res.WriteHeader(http.StatusUnauthorized)
 			if encodingErr := json.NewEncoder(res).Encode(err); encodingErr != nil {
-				logger.Error("Could not encode API key error response", slog.Any("err", encodingErr), slog.String("path", req.URL.Path))
+				logger.Error("Could not encode API key error response", slog.Any("err", encodingErr))
 			}
 		} else {
 			next.ServeHTTP(res, req)
@@ -153,8 +153,8 @@ func RunHttpServer() {
 	serverAPIKey = cUtil.EnvMap["API_KEY"] // configure API Key
 	router := chi.NewRouter()
 
-	// common middleware
-	router.Use(decodedPathRoutingMiddleware, commonResponseMiddleware)
+	// common middleware - log attributes first so every logger downstream (incl. API key rejections) carries them
+	router.Use(cUtil.HTTPLogAttributesMiddleware, decodedPathRoutingMiddleware, commonResponseMiddleware)
 
 	router.Route(v1Context, func(r chi.Router) {
 		// configure non-admin routes
