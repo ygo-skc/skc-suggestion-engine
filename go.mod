@@ -10,7 +10,7 @@ require (
 	github.com/ip2location/ip2location-go/v9 v9.8.0
 	github.com/rs/cors v1.11.1
 	github.com/stretchr/testify v1.12.1
-	github.com/ygo-skc/skc-go/common/v3 v3.4.0
+	github.com/ygo-skc/skc-go/common/v3 v3.5.0
 	go.mongodb.org/mongo-driver/v2 v2.11.0
 	golang.org/x/net v0.65.0
 	google.golang.org/grpc v1.86.0

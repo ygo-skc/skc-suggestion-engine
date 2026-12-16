@@ -153,8 +153,9 @@ func RunHttpServer() {
 	serverAPIKey = cUtil.EnvMap["API_KEY"] // configure API Key
 	router := chi.NewRouter()
 
-	// common middleware - log attributes first so every logger downstream (incl. API key rejections) carries them
-	router.Use(cUtil.HTTPLogAttributesMiddleware, decodedPathRoutingMiddleware, commonResponseMiddleware)
+	// common middleware - crawler block first so rejected bots skip logging/gzip setup entirely,
+	// then log attributes so every logger downstream (incl. API key rejections) carries them
+	router.Use(cUtil.BlockCrawlerMiddleware, cUtil.HTTPLogAttributesMiddleware, decodedPathRoutingMiddleware, commonResponseMiddleware)
 
 	router.Route(v1Context, func(r chi.Router) {
 		// configure non-admin routes
